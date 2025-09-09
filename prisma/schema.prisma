@@ -1,0 +1,39 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  username  String   @unique
+  email     String   @unique
+  avatar    String?
+  cover     String?
+  bio       String?
+  
+  posts     Post[] // <-- ADD THIS: A user can have many posts
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// --- ADD THIS ENTIRE POST MODEL ---
+model Post {
+  id            String   @id @default(cuid())
+  content       String
+  image         String?  // URL of the image from ImageKit
+  sensitive     Boolean  @default(false)
+  mediaType     String   @default("original") // 'original', 'square', 'wide'
+
+  createdAt     DateTime @default(now())
+  
+  authorId      String   // Foreign key
+  author        User     @relation(fields: [authorId], references: [clerkId])
+}

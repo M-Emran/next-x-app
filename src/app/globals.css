@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+@theme {
+  /* Custom Breakpoints in REM units */
+  --breakpoint-xsm: 31.25rem;   /* 500px / 16 */
+  --breakpoint-sm: 37.5rem;      /* 600px / 16 */
+  --breakpoint-md: 43.125rem;    /* 690px / 16 */
+  --breakpoint-lg: 61.75rem;     /* 988px / 16 */
+  --breakpoint-xl: 67.375rem;    /* 1078px / 16 */
+  --breakpoint-xxl: 79.0625rem;   /* 1265px / 16 */
+
+  /* ... your other theme definitions ... */
+
+  /* Custom Colors for X Clone */
+  --color-textGray: #71767b;
+  --color-textGrayLight: #e7e9ea;
+  --color-borderGray: #2f3336;
+  --color-inputGray: #202327;
+  --color-iconBlue: #1d9bf0;
+  --color-iconGreen: #00ba7c;
+  --color-iconPink: #f91880;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -24,3 +45,5 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
